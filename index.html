@@ -256,7 +256,7 @@ https://dollarchive.neocities.org/compendium
         margin: -10px;
         background-position: top left;
         background-size: 110%;
-        border-radius: 5px 5px px px;
+        border-radius: 5px 5px 5px 5px;
         color: #ead2b6;
         letter-spacing: 5px;
         text-shadow: -1px 0 #2b1b01, 0 5px #291900, 1px 0 #4b2e00, 0 -1px #a47c3b, 0 0;
@@ -602,6 +602,14 @@ https://dollarchive.neocities.org/compendium
     .box-inner { background: #cebe8c; margin: 0 23px; }
     .box-bottom { background-image: url(https://images4.imagebam.com/11/3d/c0/ME10G4HL_o.png), url(https://images4.imagebam.com/c6/6c/60/ME10G4HM_o.png); background-position: top left, top right; background-repeat: no-repeat, no-repeat; height: 23px; }
 
+    .tree img {
+      margin-top: -295px;
+      margin-left: -11px;
+      width: 250px;
+      position: absolute;
+      z-index: -1;
+    }
+
     .knight {
       margin-left: 934px;
       margin-top: -259px;
@@ -638,6 +646,38 @@ https://dollarchive.neocities.org/compendium
     }
 
     .magicball:hover { background-image: url("assets/ball2.gif"); opacity: 1; transition: 1s; }
+
+
+#announcement {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 1000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#announcement p {
+  font-family: "Carol Gothic", "Jacquard 24", serif;
+  font-size: 40px;
+  letter-spacing: 4px;
+  color: #ead2b6;
+  text-align: center;
+  margin: 0 20px 20px;
+}
+
+#announcement img {
+  max-height: 60vh;
+  max-width: 90vw;
+}
+
+
 
     .catbanjo {
       background-image: url("assets/cat.png");
@@ -984,6 +1024,10 @@ https://dollarchive.neocities.org/compendium
     }
   </style>
 
+
+
+
+
   <!-- ============================================================
        STORM — drifting clouds, darkening sky, lightning flashes
        ============================================================ -->
@@ -1269,6 +1313,8 @@ https://dollarchive.neocities.org/compendium
       </div>
     </div>
 
+    
+
     <!-- Cat image: click to play/pause music. id="catBtn" for JS. -->
     <div id="catBtn" title="STRUM ME, WHY DON'T YOU ♫" onclick="toggleAudio()">
       <img class="cat-img" src="assets/cat.png"
@@ -1288,9 +1334,37 @@ https://dollarchive.neocities.org/compendium
     <source src="assets/laintheme.mp3" type="audio/mpeg">
   </audio>
 
+
+    <div class="tree">
+      <img src="assets/snowtree.png">
+      <img src="assets/snowtree.png" style="margin-left:1000px; width:400px; margin-top: -340px; filter:brightness(40%);">
+    </div>
+
+
+
+
+  <div id="announcement">
+  <p>Hello, visitor. I Have been asked by Her Highness that you give Thoughts > 'Revolutionaries' a read. It's hot off the press!</p>
+  <img src="assets/grasshopperman.png" alt="A green grasshopper-headed figure leaping with outstretched winged arms.">
+</div>
+
+<script>
+  setTimeout(function () {
+    document.getElementById('announcement').style.display = 'flex';
+  }, 10000);
+
+  document.getElementById('announcement').onclick = function () {
+    this.style.display = 'none';
+  };
+</script>
+
+
+
+
   <!-- STORM: dark sky, cloud procession, lightning.
        Negative delays start each cloud mid-journey. Smaller delay
        number = further ahead. The big one leads at -30s. -->
+
   <div class="storm-dark"></div>
   <div class="storm-clouds" id="stormClouds">
     <!-- front runners -->
@@ -1304,6 +1378,11 @@ https://dollarchive.neocities.org/compendium
     <div class="cloud flip" style="--w: clamp(80px, 10vw, 140px); --top: 10vh; --delay: -18s; --bob: 6.5s; --alpha: 0.55;"><img src="assets/cloud.png" alt=""></div>
   </div>
   <div class="storm-flash" id="stormFlash"></div>
+
+
+
+
+
 
   <script>
     // Lightning strikes at random every 6–16 seconds
@@ -1333,6 +1412,7 @@ https://dollarchive.neocities.org/compendium
       setTimeout(strike, 2500);
     })();
   </script>
+
 
 </body>
 </html>
